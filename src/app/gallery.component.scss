@@ -196,7 +196,8 @@ h2 {
 
 .artwork-image {
   align-items: center;
-  background: #eeeae2;
+  background: #e9e1d5;
+  border: 1px solid #ded5c9;
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -207,6 +208,10 @@ h2 {
   max-height: 440px;
   object-fit: contain;
   width: 100%;
+}
+
+.artwork-caption h3 {
+  font-size: 1.12rem;
 }
 
 .artwork-caption {
@@ -226,8 +231,8 @@ h2 {
 .artwork-caption p,
 .artwork-artist,
 .artwork-description {
-  color: var(--muted);
-  font-size: 0.77rem;
+  color: #625e57;
+  font-size: 0.81rem;
   line-height: 1.6;
 }
 
@@ -236,6 +241,9 @@ h2 {
 }
 
 .artwork-artist {
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 500;
   padding-top: 3px;
   text-align: right;
 }
