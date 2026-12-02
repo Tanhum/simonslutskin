@@ -196,8 +196,7 @@ h2 {
 
 .artwork-image {
   align-items: center;
-  background: #e9e1d5;
-  border: 1px solid #ded5c9;
+  background: #eeeae2;
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -210,10 +209,6 @@ h2 {
   width: 100%;
 }
 
-.artwork-caption h3 {
-  font-size: 1.12rem;
-}
-
 .artwork-caption {
   align-items: start;
   display: flex;
@@ -223,32 +218,35 @@ h2 {
 
 .artwork-caption h3 {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  color: #29241f;
+  font-size: 1.2rem;
   font-weight: 500;
-  margin-bottom: 5px;
-}
-
-.artwork-caption p,
-.artwork-artist,
-.artwork-description {
-  color: #625e57;
-  font-size: 0.81rem;
-  line-height: 1.6;
+  line-height: 1.15;
+  margin-bottom: 7px;
 }
 
 .artwork-caption p {
+  color: #62594f;
+  font-size: 0.76rem;
+  line-height: 1.6;
   margin-bottom: 0;
 }
 
 .artwork-artist {
-  color: var(--accent-dark);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding-top: 3px;
+  color: #80432f;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 5px 0 0 8px;
   text-align: right;
+  text-transform: capitalize;
+  white-space: nowrap;
 }
 
 .artwork-description {
+  color: #62594f;
+  font-size: 0.82rem;
+  line-height: 1.7;
   margin: 10px 0 0;
 }
 
