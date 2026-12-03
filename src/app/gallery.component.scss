@@ -231,7 +231,7 @@ h2 {
 .artwork-text h3 {
   font-family: var(--serif);
   color: #29241f;
-  font-size: 1.5rem;
+  font-size: 1.725rem;
   font-weight: 500;
   line-height: 1.2;
   margin-bottom: 10px;
@@ -239,14 +239,14 @@ h2 {
 
 .artwork-meta {
   color: #62594f;
-  font-size: 0.85rem;
+  font-size: 0.9775rem;
   line-height: 1.6;
   margin-bottom: 12px;
 }
 
 .artwork-artist {
   color: #80432f;
-  font-size: 0.75rem;
+  font-size: 0.8625rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: capitalize;
@@ -257,19 +257,20 @@ h2 {
 
 .artwork-description {
   color: #62594f;
-  font-size: 0.9rem;
+  font-size: 1.035rem;
   line-height: 1.7;
   margin: 0;
 }
 
 .artwork-image {
-  flex: 1;
+  flex: 0 1 auto;
+  align-self: center;
+  width: fit-content;
   max-width: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #eeeae2;
 }
 
 .artwork-image img {
@@ -331,7 +332,7 @@ h2 {
   }
 
   .artwork-text h3 {
-    font-size: 1.3rem;
+    font-size: 1.495rem;
   }
 
   .artwork-artist {
@@ -385,20 +386,20 @@ h2 {
   }
 
   .artwork-text h3 {
-    font-size: 1.15rem;
+    font-size: 1.3225rem;
   }
 
   .artwork-meta {
-    font-size: 0.8rem;
+    font-size: 0.92rem;
   }
 
   .artwork-artist {
-    font-size: 0.7rem;
+    font-size: 0.805rem;
     margin-bottom: 10px;
   }
 
   .artwork-description {
-    font-size: 0.82rem;
+    font-size: 0.943rem;
   }
 
   .artwork-image {
