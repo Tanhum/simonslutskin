@@ -197,8 +197,7 @@ h2 {
 .artwork-card {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
   padding: 4vh 5vw;
   box-sizing: border-box;
   border-bottom: 1px solid var(--line);
@@ -208,64 +207,78 @@ h2 {
   border-bottom: none;
 }
 
-.artwork-image {
+.artwork-card.reverse .artwork-content {
+  flex-direction: row-reverse;
+}
+
+.artwork-content {
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  background: #eeeae2;
-  display: flex;
   justify-content: center;
-  overflow: hidden;
+  gap: 6vw;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.artwork-text {
   flex: 1;
-  max-height: 75vh;
-}
-
-.artwork-image img {
-  display: block;
-  max-height: 75vh;
-  max-width: 90vw;
-  object-fit: contain;
-  width: auto;
-  height: auto;
-}
-
-.artwork-caption {
-  align-items: start;
+  max-width: 45%;
   display: flex;
-  justify-content: space-between;
-  padding-top: 14px;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.artwork-caption h3 {
+.artwork-text h3 {
   font-family: var(--serif);
   color: #29241f;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 500;
-  line-height: 1.15;
-  margin-bottom: 7px;
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
 
-.artwork-caption p {
+.artwork-text > p {
   color: #62594f;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   line-height: 1.6;
-  margin-bottom: 0;
+  margin-bottom: 12px;
 }
 
 .artwork-artist {
   color: #80432f;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  padding: 5px 0 0 8px;
-  text-align: right;
   text-transform: capitalize;
   white-space: nowrap;
 }
 
 .artwork-description {
   color: #62594f;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.7;
-  margin: 10px 0 0;
+  margin: 16px 0 0;
+}
+
+.artwork-image {
+  flex: 1;
+  max-width: 50%;
+  background: #eeeae2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.artwork-image img {
+  display: block;
+  max-height: 75vh;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+  height: auto;
 }
 
 @media (min-width: 1441px) {
@@ -305,13 +318,31 @@ h2 {
     padding: 3vh 4vw;
   }
 
+  .artwork-content {
+    flex-direction: column;
+    gap: 3vh;
+    text-align: center;
+  }
+
+  .artwork-card.reverse .artwork-content {
+    flex-direction: column;
+  }
+
+  .artwork-text {
+    max-width: 100%;
+  }
+
+  .artwork-text h3 {
+    font-size: 1.3rem;
+  }
+
   .artwork-image {
-    max-height: 70vh;
+    max-width: 100%;
+    max-height: 60vh;
   }
 
   .artwork-image img {
-    max-height: 70vh;
-    max-width: 95vw;
+    max-height: 60vh;
   }
 }
 
@@ -351,32 +382,31 @@ h2 {
     padding: 2vh 3vw;
   }
 
-  .artwork-image {
-    max-height: 65vh;
+  .artwork-content {
+    gap: 2vh;
   }
 
-  .artwork-image img {
-    max-height: 65vh;
-    max-width: 98vw;
+  .artwork-text h3 {
+    font-size: 1.15rem;
   }
 
-  .artwork-caption {
-    padding-top: 10px;
-  }
-
-  .artwork-caption h3 {
-    font-size: 1.1rem;
-  }
-
-  .artwork-caption p {
-    font-size: 0.7rem;
+  .artwork-text > p {
+    font-size: 0.8rem;
   }
 
   .artwork-artist {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .artwork-description {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
+  }
+
+  .artwork-image {
+    max-height: 55vh;
+  }
+
+  .artwork-image img {
+    max-height: 55vh;
   }
 }

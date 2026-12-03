@@ -41,21 +41,21 @@
     </div>
   } @else {
     <div class="artwork-grid">
-      @for (artwork of artworks(); track artwork.id) {
-        <article class="artwork-card">
-          <div class="artwork-image">
-            <img [src]="artwork.imageUrl" [alt]="artwork.title" loading="lazy" />
-          </div>
-          <div class="artwork-caption">
-            <div>
+      @for (artwork of artworks(); track artwork.id; let i = $index) {
+        <article class="artwork-card" [class.reverse]="i % 2 === 1">
+          <div class="artwork-content">
+            <div class="artwork-text">
               <h3>{{ artwork.title }}</h3>
               <p>{{ artwork.style }} <span aria-hidden="true">·</span> {{ artwork.size }}</p>
+              <span class="artwork-artist">{{ artwork.artist }}</span>
+              @if (artwork.description) {
+                <p class="artwork-description">{{ artwork.description }}</p>
+              }
             </div>
-            <span class="artwork-artist">{{ artwork.artist }}</span>
+            <div class="artwork-image">
+              <img [src]="artwork.imageUrl" [alt]="artwork.title" loading="lazy" />
+            </div>
           </div>
-          @if (artwork.description) {
-            <p class="artwork-description">{{ artwork.description }}</p>
-          }
         </article>
       }
     </div>
