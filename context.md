@@ -68,6 +68,8 @@
 - Local browser check confirmed `/external-gallery` renders its Russian heading and empty-state message without showing existing untagged main-gallery records.
 - Live API checks returned HTTP 200 for `?collection=main` (89 records) and `?collection=external` (0 records). All records returned by the main filter were tagged `main`.
 - On 2026-12-05, the first external artwork appeared in the live API (title/number `1`, collection `external`), but did not show in the upload management list because `getArtworks('all')` omitted the `collection=all` query parameter. Fixed the request and added `artwork.service.spec.ts` to cover it.
+- Follow-up production verification: `main` returns 89 and `all` returns 91, including external works numbered `12` and `1`. Netlify serves the updated `main-4JU5WGCA.js` bundle, and `/external-gallery` renders both external works. The shared `/upload` browser page is currently logged out, so the authenticated management list cannot be directly verified from this session; after signing in there, hard-refresh if the page had been left open before deployment.
+- On 2026-12-05, fixed narrow-screen gallery layout: centered column children had shrink-to-fit widths, making artwork text wrap into a narrow column. At the mobile breakpoint, `.artwork-text` and `.artwork-image` now take the available width; image height limits and desktop alternating layout remain unchanged. Build and tests pass.
 
 ## Deployment/security reminder
 
