@@ -46,7 +46,7 @@
       <div class="editor-heading">
         <div>
           <h2>О новой работе</h2>
-          <p>Добавьте произведение в авторскую коллекцию.</p>
+          <p>Выберите коллекцию и заполните сведения о произведении.</p>
         </div>
         <button type="button" class="sign-out" (click)="signOut()">Выйти</button>
       </div>
@@ -72,9 +72,31 @@
         />
 
         <div class="field-grid">
+          <div class="field field-wide">
+            <label for="collection">Коллекция <span>*</span></label>
+            <select
+              id="collection"
+              name="collection"
+              [ngModel]="collection"
+              (ngModelChange)="setCollection($event)"
+              required
+            >
+              <option value="main">Авторская коллекция</option>
+              <option value="external">Внешняя коллекция — работы других художников</option>
+            </select>
+          </div>
           <div class="field">
-            <label for="title">Название работы <span>*</span></label>
-            <input id="title" name="title" [(ngModel)]="details.title" maxlength="120" required />
+            <label for="title">
+              {{ collection === 'main' ? 'Название работы' : 'Номер произведения' }} <span>*</span>
+            </label>
+            <input
+              id="title"
+              name="title"
+              [(ngModel)]="details.title"
+              [placeholder]="collection === 'external' ? 'Например, 12' : ''"
+              maxlength="120"
+              required
+            />
           </div>
           <div class="field">
             <label for="artist">Имя художника <span>*</span></label>
@@ -103,15 +125,19 @@
             />
           </div>
           <div class="field field-wide">
-            <label for="description">Описание <span>*</span></label>
+            <label for="description">
+              Описание @if (collection === 'main') { <span>*</span> } @else { <span>(необязательно)</span> }
+            </label>
             <textarea
               id="description"
               name="description"
               [(ngModel)]="details.description"
+              [required]="collection === 'main'"
               rows="4"
               maxlength="1000"
-              placeholder="Расскажите об этой работе…"
-              required
+              [placeholder]="collection === 'external'
+                ? 'При желании добавьте сведения о произведении…'
+                : 'Расскажите об этой работе…'"
             ></textarea>
           </div>
         </div>
@@ -132,7 +158,7 @@
         <div class="management-heading">
           <div>
             <h3 id="artwork-management-heading">Работы в галерее</h3>
-            <p>Удаление убирает работу и её изображение из галереи.</p>
+            <p>Здесь собраны произведения обеих коллекций. Удаление также удаляет изображение.</p>
           </div>
         </div>
         @if (managementError()) {
@@ -149,7 +175,10 @@
           <ul class="management-list">
             @for (artwork of existingArtworks(); track artwork.id) {
               <li>
-                <span>{{ artwork.title }}</span>
+                <span>
+                  {{ artwork.collection === 'external' ? 'Внешняя' : 'Авторская' }} ·
+                  {{ artwork.title }}
+                </span>
                 <button
                   type="button"
                   class="delete-button"

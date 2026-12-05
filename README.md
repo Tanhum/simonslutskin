@@ -5,6 +5,7 @@ The **Angular website is hosted on Netlify**. **Supabase stores the artwork reco
 ## 1. Prepare Supabase
 
 1. In the Supabase project's SQL Editor, run [`supabase/schema.sql`](./supabase/schema.sql). This creates the artwork table and public-read `artworks` Storage bucket.
+   If the project already has the gallery schema, apply [`supabase/migrations/20261205190000_add_artwork_collections.sql`](./supabase/migrations/20261205190000_add_artwork_collections.sql) in the SQL Editor instead. It adds the `main` / `external` collection and allows external works to omit descriptions. Apply this migration before deploying the updated `artworks` Edge Function.
 2. The Supabase secret key shared in chat must be revoked. Rotate it in **Project Settings → API Keys**. Supabase makes its current server-side key available to its Edge Functions; the app does not copy it into the repository or Netlify.
 3. In **Supabase → Edge Functions → Secrets**, set only:
    - `ADMIN_USERNAME`: the username you choose for your dad.

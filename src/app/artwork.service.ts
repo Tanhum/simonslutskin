@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, of, switchMap, tap } from 'rxjs';
-import { Artwork, ArtworkDetails } from './artwork';
+import { Artwork, ArtworkCollection, ArtworkDetails } from './artwork';
 import { SUPABASE_FUNCTIONS_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase.config';
 
 interface AuthResponse {
@@ -27,10 +27,24 @@ export class ArtworkService {
     };
   }
 
-  getArtworks(): Observable<Artwork[]> {
-    return this.http.get<Artwork[]>(`${SUPABASE_FUNCTIONS_URL}/artworks`, {
-      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
-    });
+  getArtworks(collection: ArtworkCollection | 'all' = 'main'): Observable<Artwork[]> {
+    const params = collection === 'all' ? undefined : { collection };
+    return this.http
+      .get<Artwork[]>(`${SUPABASE_FUNCTIONS_URL}/artworks`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+        params,
+      })
+      .pipe(
+        map((artworks) => {
+          const taggedArtworks = artworks.map((artwork) => ({
+            ...artwork,
+            collection: artwork.collection ?? 'main',
+          }));
+          return collection === 'all'
+            ? taggedArtworks
+            : taggedArtworks.filter((artwork) => artwork.collection === collection);
+        }),
+      );
   }
 
   checkAuthentication(): Observable<boolean> {

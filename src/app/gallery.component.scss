@@ -218,6 +218,10 @@ h2 {
   gap: 0;
 }
 
+.artwork-card.reverse .artwork-content {
+  flex-direction: row-reverse;
+}
+
 .artwork-text {
   flex: 1;
   max-width: 50%;
@@ -264,13 +268,11 @@ h2 {
 
 .artwork-image {
   flex: 0 1 auto;
+  display: block;
   align-self: center;
-  width: fit-content;
+  width: auto;
   max-width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  background: transparent;
 }
 
 .artwork-image img {
@@ -315,7 +317,7 @@ h2 {
   }
 
   .artwork-card {
-    min-height: 100vh;
+    min-height: unset;
     padding: 3vh 4vw;
   }
 
@@ -323,6 +325,10 @@ h2 {
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+
+  .artwork-card.reverse .artwork-content {
+    flex-direction: column;
   }
 
   .artwork-text {
@@ -381,7 +387,7 @@ h2 {
   }
 
   .artwork-card {
-    min-height: 100vh;
+    min-height: unset;
     padding: 2vh 3vw;
   }
 

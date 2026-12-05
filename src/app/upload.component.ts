@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Artwork, ArtworkDetails } from './artwork';
+import { Artwork, ArtworkCollection, ArtworkDetails } from './artwork';
 import { ArtworkService } from './artwork.service';
 
 @Component({
@@ -33,6 +33,7 @@ export class UploadComponent implements OnInit, OnDestroy {
   username = '';
   password = '';
   details: ArtworkDetails = {
+    collection: 'main',
     title: '',
     description: '',
     size: '',
@@ -127,13 +128,25 @@ export class UploadComponent implements OnInit, OnDestroy {
     this.submitting.set(true);
     this.artworkService.addArtwork(this.details, image).subscribe({
       next: () => {
-        this.details = { title: '', description: '', size: '', style: '', artist: '' };
+        const collection = this.details.collection ?? 'main';
+        this.details = {
+          collection,
+          title: '',
+          description: '',
+          size: '',
+          style: '',
+          artist: '',
+        };
         this.imageFile.set(null);
         this.imagePreview.set('');
         if (this.imageInput) this.imageInput.value = '';
         this.clearPreview();
         this.submitting.set(false);
-        this.uploadSuccess.set('Работа добавлена в галерею.');
+        this.uploadSuccess.set(
+          collection === 'main'
+            ? 'Работа добавлена в авторскую галерею.'
+            : 'Работа добавлена во внешнюю галерею.',
+        );
         this.loadExistingArtworks();
       },
       error: (error: { error?: { error?: string } }) => {
@@ -143,6 +156,15 @@ export class UploadComponent implements OnInit, OnDestroy {
         this.submitting.set(false);
       },
     });
+  }
+
+  get collection(): ArtworkCollection {
+    return this.details.collection ?? 'main';
+  }
+
+  setCollection(collection: ArtworkCollection): void {
+    this.details.collection = collection;
+    this.uploadError.set('');
   }
 
   signOut(): void {
@@ -187,7 +209,7 @@ export class UploadComponent implements OnInit, OnDestroy {
   private loadExistingArtworks(clearError = true): void {
     this.loadingArtworks.set(true);
     if (clearError) this.managementError.set('');
-    this.artworkService.getArtworks().subscribe({
+    this.artworkService.getArtworks('all').subscribe({
       next: (artworks) => {
         this.existingArtworks.set(artworks);
         this.loadingArtworks.set(false);

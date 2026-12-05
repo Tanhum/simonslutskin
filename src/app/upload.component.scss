@@ -96,7 +96,8 @@ h2 {
 
 .access-card input,
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   background: #fff;
   border: 1px solid #ded9cf;
   border-radius: 0;
@@ -109,7 +110,8 @@ h2 {
 
 .access-card input:focus,
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   border-color: var(--accent);
   outline: none;
 }

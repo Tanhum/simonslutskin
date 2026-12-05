@@ -1,8 +1,14 @@
 -- Uploader username/password are Supabase Edge Function secrets, not database rows.
 create table if not exists public.artworks (
   id uuid primary key default gen_random_uuid(),
+  collection text not null default 'main'
+    check (collection in ('main', 'external')),
   title text not null check (char_length(title) between 1 and 120),
-  description text not null check (char_length(description) between 1 and 1000),
+  description text not null default ''
+    check (
+      (collection = 'main' and char_length(description) between 1 and 1000)
+      or (collection = 'external' and char_length(description) between 0 and 1000)
+    ),
   size text not null check (char_length(size) between 1 and 60),
   style text not null check (char_length(style) between 1 and 80),
   artist text not null check (char_length(artist) between 1 and 100),

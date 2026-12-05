@@ -10,13 +10,20 @@ import {
   supabaseUrl,
 } from '../_shared.ts';
 
-const fields = ['title', 'description', 'size', 'style', 'artist'] as const;
+const requiredFields = ['title', 'size', 'style', 'artist'] as const;
 const limits = { title: 120, description: 1000, size: 60, style: 80, artist: 100 };
 const imagePathPattern = /^uploads\/[0-9a-f-]{36}\.(jpg|png|webp)$/i;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const collections = ['main', 'external'] as const;
+type ArtworkCollection = (typeof collections)[number];
+
+function isArtworkCollection(value: unknown): value is ArtworkCollection {
+  return typeof value === 'string' && (collections as readonly string[]).includes(value);
+}
 
 interface ArtworkRow {
   id: string;
+  collection: ArtworkCollection;
   title: string;
   description: string;
   size: string;
@@ -30,6 +37,7 @@ function toArtwork(row: ArtworkRow) {
   const imagePath = row.image_path.split('/').map(encodeURIComponent).join('/');
   return {
     id: row.id,
+    collection: row.collection,
     title: row.title,
     description: row.description,
     size: row.size,
@@ -47,8 +55,15 @@ Deno.serve(async (request: Request) => {
   try {
     const baseUrl = supabaseUrl();
     if (request.method === 'GET') {
+      const requestedCollection =
+        new URL(request.url).searchParams.get('collection') ?? 'main';
+      if (requestedCollection !== 'all' && !isArtworkCollection(requestedCollection)) {
+        return jsonResponse(400, { error: 'Не удалось определить раздел галереи.' });
+      }
+      const collectionFilter =
+        requestedCollection === 'all' ? '' : `&collection=eq.${requestedCollection}`;
       const rows = await supabaseRequest(
-        `${baseUrl}/rest/v1/artworks?select=id,title,description,size,style,artist,image_path,created_at&order=created_at.desc`,
+        `${baseUrl}/rest/v1/artworks?select=id,collection,title,description,size,style,artist,image_path,created_at&order=created_at.desc${collectionFilter}`,
         { headers: supabaseSecretHeaders() },
       );
       if (!Array.isArray(rows)) throw new Error('Supabase returned an invalid artwork collection.');
@@ -102,14 +117,31 @@ Deno.serve(async (request: Request) => {
     }
 
     const body = await readJson(request);
-    const artwork: Record<string, string> = {};
-    for (const field of fields) {
+    const collection = body.collection === undefined ? 'main' : body.collection;
+    if (!isArtworkCollection(collection)) {
+      return jsonResponse(400, { error: 'Не удалось определить раздел галереи.' });
+    }
+
+    const artwork: Record<string, string> = { collection };
+    for (const field of requiredFields) {
       const value = typeof body[field] === 'string' ? body[field].trim() : '';
       if (!value || value.length > limits[field]) {
-        return jsonResponse(400, { error: 'Заполните все поля, соблюдая ограничения по длине.' });
+        return jsonResponse(400, {
+          error: 'Заполните обязательные поля, соблюдая ограничения по длине.',
+        });
       }
       artwork[field] = value;
     }
+    const description = typeof body.description === 'string' ? body.description.trim() : '';
+    if (
+      description.length > limits.description ||
+      (collection === 'main' && !description)
+    ) {
+      return jsonResponse(400, {
+        error: 'Добавьте описание основной работы (до 1000 символов).',
+      });
+    }
+    artwork.description = description;
     if (typeof body.imagePath !== 'string' || !imagePathPattern.test(body.imagePath)) {
       return jsonResponse(400, { error: 'Не удалось проверить загруженное изображение.' });
     }

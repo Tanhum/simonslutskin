@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Artwork } from './artwork';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Artwork, ArtworkCollection } from './artwork';
 import { ArtworkService } from './artwork.service';
 
 @Component({
@@ -10,8 +10,11 @@ import { ArtworkService } from './artwork.service';
   styleUrl: './gallery.component.scss',
 })
 export class GalleryComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly artworkService = inject(ArtworkService);
 
+  readonly collection: ArtworkCollection =
+    this.route.snapshot.data['collection'] === 'external' ? 'external' : 'main';
   readonly artworks = signal<Artwork[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
@@ -31,7 +34,7 @@ export class GalleryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.artworkService.getArtworks().subscribe({
+    this.artworkService.getArtworks(this.collection).subscribe({
       next: (artworks) => {
         this.artworks.set(artworks);
         this.loading.set(false);

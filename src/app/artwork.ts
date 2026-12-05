@@ -1,5 +1,8 @@
+export type ArtworkCollection = 'main' | 'external';
+
 export interface Artwork {
   id: string;
+  collection: ArtworkCollection;
   title: string;
   description: string;
   size: string;
@@ -10,6 +13,7 @@ export interface Artwork {
 }
 
 export interface ArtworkDetails {
+  collection?: ArtworkCollection;
   title: string;
   description: string;
   size: string;
