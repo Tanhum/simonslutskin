@@ -28,11 +28,10 @@ export class ArtworkService {
   }
 
   getArtworks(collection: ArtworkCollection | 'all' = 'main'): Observable<Artwork[]> {
-    const params = collection === 'all' ? undefined : { collection };
     return this.http
       .get<Artwork[]>(`${SUPABASE_FUNCTIONS_URL}/artworks`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
-        params,
+        params: { collection },
       })
       .pipe(
         map((artworks) => {

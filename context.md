@@ -67,6 +67,7 @@
 - The new external gallery is available for local UI review at `http://localhost:4200/external-gallery` while `ng serve` is running.
 - Local browser check confirmed `/external-gallery` renders its Russian heading and empty-state message without showing existing untagged main-gallery records.
 - Live API checks returned HTTP 200 for `?collection=main` (89 records) and `?collection=external` (0 records). All records returned by the main filter were tagged `main`.
+- On 2026-12-05, the first external artwork appeared in the live API (title/number `1`, collection `external`), but did not show in the upload management list because `getArtworks('all')` omitted the `collection=all` query parameter. Fixed the request and added `artwork.service.spec.ts` to cover it.
 
 ## Deployment/security reminder
 
