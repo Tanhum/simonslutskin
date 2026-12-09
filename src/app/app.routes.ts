@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { GalleryComponent } from './gallery.component';
+import { LegalComponent } from './legal.component';
 import { UploadComponent } from './upload.component';
 
 export const routes: Routes = [
@@ -16,5 +17,6 @@ export const routes: Routes = [
     data: { collection: 'external' },
   },
   { path: 'upload', component: UploadComponent, title: 'Мастерская | симон слуцкин' },
+  { path: 'legal', component: LegalComponent, title: 'Правовая информация | симон слуцкин' },
   { path: '**', redirectTo: '' },
 ];

@@ -16,7 +16,13 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.wordmark-name')?.textContent).toContain('симон слуцкин');
-    expect(compiled.querySelector('nav')?.textContent).toContain('Галерея');
+    expect(compiled.querySelector('nav')?.textContent).toContain('Авторская галерея');
+    expect(compiled.querySelector('nav')?.textContent).toContain('Внешняя галерея');
     expect(compiled.querySelector('nav')?.textContent).toContain('Мастерская');
+    expect(compiled.querySelector('.footer-contact')?.getAttribute('href')).toBe(
+      'mailto:simonslutskin@mail.ru',
+    );
+    expect(compiled.querySelector('.footer-legal-link')?.getAttribute('href')).toBe('/legal');
+    expect(compiled.querySelector('.footer-copyright')?.textContent).toContain('правообладателям');
   });
 });

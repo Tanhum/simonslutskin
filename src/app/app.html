@@ -5,7 +5,10 @@
   </a>
 
   <nav class="site-nav" aria-label="Основная навигация">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Галерея</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Авторская галерея
+    </a>
+    <a routerLink="/external-gallery" routerLinkActive="active">Внешняя галерея</a>
     <a routerLink="/upload" routerLinkActive="active">Мастерская <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -15,6 +18,25 @@
 </main>
 
 <footer class="site-footer">
-  <span>симон слуцкин <span aria-hidden="true">·</span> Собрание произведений</span>
-  <span>С любовью к искусству.</span>
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="footer-wordmark" routerLink="/">симон слуцкин</a>
+      <p>Собрание произведений искусства.</p>
+      <p class="footer-copyright">
+        © {{ currentYear }} симон слуцкин. Права на произведения принадлежат их авторам и
+        правообладателям.
+      </p>
+    </div>
+    <div class="footer-legal">
+      <h2>Информация и связь</h2>
+      <p>
+        Авторы указаны рядом с работами. По вопросам об изображениях, авторстве или исправлении
+        сведений, пожалуйста, напишите нам.
+      </p>
+      <a class="footer-contact" href="mailto:simonslutskin@mail.ru">
+        Написать: simonslutskin@mail.ru <span aria-hidden="true">↗</span>
+      </a>
+      <a class="footer-legal-link" routerLink="/legal">Правовая информация</a>
+    </div>
+  </div>
 </footer>

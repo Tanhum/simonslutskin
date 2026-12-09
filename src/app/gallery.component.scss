@@ -336,14 +336,12 @@ h2 {
   width: 21px;
 }
 
-.artwork-image:hover .expand-icon,
-.artwork-image:focus-visible .expand-icon {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.artwork-image:hover .expand-icon {
-  background: rgb(36 34 31 / 90%);
+@media (hover: hover) and (pointer: fine) {
+  .artwork-image:hover .expand-icon {
+    background: rgb(36 34 31 / 90%);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 .artwork-image img {
@@ -540,8 +538,8 @@ h2 {
 
   .expand-icon {
     height: 42px;
-    opacity: 1;
-    transform: translate(-50%, -50%);
+    opacity: 0;
+    transform: translate(-50%, -42%) scale(0.9);
     width: 42px;
   }
 
