@@ -15,7 +15,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.wordmark-name')?.textContent).toContain('Симон Слутскин');
+    expect(compiled.querySelector('.wordmark-name')?.textContent).toContain('симон слуцкин');
     expect(compiled.querySelector('nav')?.textContent).toContain('Галерея');
     expect(compiled.querySelector('nav')?.textContent).toContain('Мастерская');
   });

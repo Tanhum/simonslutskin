@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Artwork, ArtworkCollection } from './artwork';
 import { ArtworkService } from './artwork.service';
@@ -9,13 +9,21 @@ import { ArtworkService } from './artwork.service';
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.scss',
 })
-export class GalleryComponent implements OnInit {
+export class GalleryComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly artworkService = inject(ArtworkService);
+  private previousBodyOverflow = '';
+  private previouslyFocusedElement: HTMLElement | null = null;
+
+  @ViewChild('previewCloseButton')
+  set previewCloseButton(element: ElementRef<HTMLButtonElement> | undefined) {
+    if (element && this.selectedArtwork()) element.nativeElement.focus();
+  }
 
   readonly collection: ArtworkCollection =
     this.route.snapshot.data['collection'] === 'external' ? 'external' : 'main';
   readonly artworks = signal<Artwork[]>([]);
+  readonly selectedArtwork = signal<Artwork | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
 
@@ -44,5 +52,37 @@ export class GalleryComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.selectedArtwork()) {
+      this.restorePageState();
+      if (this.previouslyFocusedElement?.isConnected) this.previouslyFocusedElement.focus();
+    }
+  }
+
+  openArtwork(artwork: Artwork): void {
+    this.previouslyFocusedElement =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    this.selectedArtwork.set(artwork);
+  }
+
+  closeArtwork(): void {
+    if (!this.selectedArtwork()) return;
+    this.selectedArtwork.set(null);
+    this.restorePageState();
+    if (this.previouslyFocusedElement?.isConnected) this.previouslyFocusedElement.focus();
+    this.previouslyFocusedElement = null;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeArtwork();
+  }
+
+  private restorePageState(): void {
+    document.body.style.overflow = this.previousBodyOverflow;
   }
 }

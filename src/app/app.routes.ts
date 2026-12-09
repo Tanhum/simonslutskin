@@ -6,15 +6,15 @@ export const routes: Routes = [
   {
     path: '',
     component: GalleryComponent,
-    title: 'Галерея | Симон Слутскин',
+    title: 'Галерея | симон слуцкин',
     data: { collection: 'main' },
   },
   {
     path: 'external-gallery',
     component: GalleryComponent,
-    title: 'Другие художники | Симон Слутскин',
+    title: 'Другие художники | симон слуцкин',
     data: { collection: 'external' },
   },
-  { path: 'upload', component: UploadComponent, title: 'Мастерская | Симон Слутскин' },
+  { path: 'upload', component: UploadComponent, title: 'Мастерская | симон слуцкин' },
   { path: '**', redirectTo: '' },
 ];
